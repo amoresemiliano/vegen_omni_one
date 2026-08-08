@@ -6,6 +6,9 @@ import { PresenceMapScreen } from './screens/PresenceMapScreen';
 import { AIVisibilityScreen } from './screens/AIVisibilityScreen';
 import { VegenAgentScreen } from './screens/VegenAgentScreen';
 import { ActionCenterScreen } from './screens/ActionCenterScreen';
+import { SocialCommandScreen } from './screens/SocialCommandScreen';
+import { ContentStudioScreen } from './screens/ContentStudioScreen';
+import { ContentCalendarScreen } from './screens/ContentCalendarScreen';
 import { GenericPlaceholderScreen } from './screens/GenericPlaceholderScreen';
 import { initialUnifiedActions, ActionItem } from './mockData/unifiedActions';
 
@@ -107,10 +110,12 @@ export const App: React.FC = () => {
             }
           />
 
+          {/* Phase 5 Main Screens */}
+          <Route path="/social" element={<SocialCommandScreen />} />
+          <Route path="/content-studio" element={<ContentStudioScreen />} />
+          <Route path="/content-calendar" element={<ContentCalendarScreen />} />
+
           {/* Placeholders for Future Modules */}
-          <Route path="/social" element={<GenericPlaceholderScreen />} />
-          <Route path="/content-studio" element={<GenericPlaceholderScreen />} />
-          <Route path="/content-calendar" element={<GenericPlaceholderScreen />} />
           <Route path="/search-intelligence" element={<GenericPlaceholderScreen />} />
           <Route path="/local-presence" element={<GenericPlaceholderScreen />} />
           <Route path="/reputation" element={<GenericPlaceholderScreen />} />

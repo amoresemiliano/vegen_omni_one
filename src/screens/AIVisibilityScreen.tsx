@@ -72,7 +72,7 @@ export const AIVisibilityScreen: React.FC<AIVisibilityScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#070A12] text-slate-100 flex flex-col pb-16 space-y-8 animate-fadeIn">
+    <div className="min-h-screen bg-[#F7F9FC] text-slate-900 flex flex-col pb-16 space-y-8 animate-fadeIn">
       {/* 1. HEADER */}
       <AIVisibilityHeader
         timeframe={timeframe}

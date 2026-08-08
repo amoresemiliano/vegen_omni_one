@@ -30,24 +30,24 @@ const typeIconMap: Record<string, React.ElementType> = {
 
 const badgeClassMap: Record<string, { bg: string; text: string; border: string }> = {
   ALERT: {
-    bg: 'bg-rose-500/10',
-    text: 'text-rose-400',
-    border: 'border-rose-500/30',
+    bg: 'bg-rose-50',
+    text: 'text-rose-700',
+    border: 'border-rose-200',
   },
   'AI OPPORTUNITY': {
-    bg: 'bg-indigo-500/10',
-    text: 'text-indigo-400',
-    border: 'border-indigo-500/30',
+    bg: 'bg-indigo-50',
+    text: 'text-indigo-700',
+    border: 'border-indigo-200',
   },
   CONTENT: {
-    bg: 'bg-cyan-500/10',
-    text: 'text-cyan-400',
-    border: 'border-cyan-500/30',
+    bg: 'bg-cyan-50',
+    text: 'text-cyan-700',
+    border: 'border-cyan-200',
   },
   REPUTATION: {
-    bg: 'bg-amber-500/10',
-    text: 'text-amber-400',
-    border: 'border-amber-500/30',
+    bg: 'bg-amber-50',
+    text: 'text-amber-700',
+    border: 'border-amber-200',
   },
 };
 
@@ -62,29 +62,29 @@ export const TodaysIntelligence: React.FC<TodaysIntelligenceProps> = ({
   return (
     <div className="space-y-4">
       {/* Header Banner */}
-      <div className="glass-card rounded-2xl p-6 border-cyan-500/20 bg-gradient-to-r from-[#0F1626] via-[#131B2E] to-[#0A0E1A] relative overflow-hidden">
+      <div className="bg-gradient-to-r from-cyan-50/90 via-indigo-50/50 to-white rounded-2xl p-6 border border-cyan-200/80 shadow-xs relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="p-1 rounded bg-cyan-500/20 text-cyan-400">
+              <span className="p-1 rounded bg-cyan-100 text-cyan-800">
                 <Sparkles className="w-4 h-4 animate-pulse" />
               </span>
-              <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-400">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-800">
                 TODAY'S INTELLIGENCE
               </h2>
             </div>
-            <h3 className="text-xl md:text-2xl font-black text-slate-100 tracking-tight">
-              Vegen Omni One analyzed <span className="text-cyan-400">{signalsAnalyzed.toLocaleString()}</span> digital signals since yesterday.
+            <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+              Vegen Omni One analyzed <span className="text-cyan-700">{signalsAnalyzed.toLocaleString()}</span> digital signals since yesterday.
             </h3>
-            <p className="text-xs font-medium text-slate-300 flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
-              <span><strong className="text-amber-400">{pendingCount} actions</strong> require your attention. <strong className="text-cyan-300">{highImpactCount}</strong> could materially improve your visibility this week.</span>
+            <p className="text-xs font-semibold text-slate-600 flex items-center gap-2">
+              <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
+              <span><strong className="text-amber-700">{pendingCount} actions</strong> require your attention. <strong className="text-cyan-800">{highImpactCount}</strong> could materially improve your visibility this week.</span>
             </p>
           </div>
 
           <button
             onClick={onReviewAll}
-            className="self-start md:self-center px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 shrink-0"
+            className="self-start md:self-center px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-xs hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <span>REVIEW ALL ACTIONS ({pendingCount})</span>
             <ArrowRight className="w-4 h-4" />
@@ -103,10 +103,10 @@ export const TodaysIntelligence: React.FC<TodaysIntelligenceProps> = ({
           return (
             <div
               key={act.id}
-              className={`glass-card-interactive rounded-2xl p-5 border flex flex-col justify-between relative overflow-hidden transition-all ${
+              className={`bg-white rounded-2xl p-5 border flex flex-col justify-between relative overflow-hidden transition-all shadow-2xs hover:shadow-xs ${
                 isCompleted
-                  ? 'border-emerald-500/30 bg-emerald-950/10'
-                  : 'border-[#1E2A45]'
+                  ? 'border-emerald-200 bg-emerald-50/20'
+                  : 'border-slate-200'
               }`}
             >
               <div>
@@ -118,37 +118,37 @@ export const TodaysIntelligence: React.FC<TodaysIntelligenceProps> = ({
                       <span>{act.type}</span>
                     </span>
 
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                       {act.priority} PRIORITY
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1 text-[10px] text-slate-400">
-                    <Layers className="w-3 h-3 text-slate-500" />
+                  <div className="flex items-center gap-1 text-[10px] text-slate-500 font-medium">
+                    <Layers className="w-3 h-3 text-slate-400" />
                     <span>{act.payload.impactLevel} IMPACT</span>
                   </div>
                 </div>
 
                 {/* Card Title & Summary */}
-                <h4 className="text-sm font-bold text-slate-100 mb-1.5 line-clamp-1">
+                <h4 className="text-sm font-bold text-slate-900 mb-1.5 line-clamp-1">
                   {act.title}
                 </h4>
-                <p className="text-xs text-slate-300 line-clamp-2 mb-4 leading-relaxed">
+                <p className="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">
                   {act.summary}
                 </p>
               </div>
 
               {/* Card Footer: Platforms & Review Action Button */}
-              <div className="pt-3 border-t border-[#1E2A45]/80 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate max-w-[55%]">
-                  <span className="text-slate-500 font-medium">Platforms:</span>
-                  <span className="text-slate-200 font-semibold truncate">{act.platform}</span>
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 truncate max-w-[55%]">
+                  <span className="text-slate-400 font-medium">Platforms:</span>
+                  <span className="text-slate-700 font-bold truncate">{act.platform}</span>
                 </div>
 
                 {isCompleted ? (
                   <button
                     onClick={() => onSelectAction(act)}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold text-[11px] flex items-center gap-1.5 hover:bg-emerald-500/25 transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[11px] flex items-center gap-1.5 hover:bg-emerald-100 transition-colors cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Completed ✓</span>
@@ -156,7 +156,7 @@ export const TodaysIntelligence: React.FC<TodaysIntelligenceProps> = ({
                 ) : isExecuting ? (
                   <button
                     disabled
-                    className="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold text-[11px] flex items-center gap-1.5 animate-pulse"
+                    className="px-3 py-1.5 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-700 font-bold text-[11px] flex items-center gap-1.5 animate-pulse"
                   >
                     <Clock className="w-3.5 h-3.5 animate-spin" />
                     <span>Executing...</span>
@@ -164,7 +164,7 @@ export const TodaysIntelligence: React.FC<TodaysIntelligenceProps> = ({
                 ) : (
                   <button
                     onClick={() => onSelectAction(act)}
-                    className="px-3.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-bold text-[11px] flex items-center gap-1.5 transition-all group"
+                    className="px-3.5 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 font-bold text-[11px] flex items-center gap-1.5 transition-all group cursor-pointer"
                   >
                     <span>Review Action</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

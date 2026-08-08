@@ -72,25 +72,25 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-[#0A0E1A] border-r border-[#1E2A45] flex flex-col h-screen sticky top-0 z-30 shrink-0 select-none">
-      {/* Brand Header */}
-      <div className="p-5 border-b border-[#1E2A45]/80 flex flex-col gap-1">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-indigo-500 to-purple-600 p-0.5 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-            <div className="w-full h-full bg-[#070A12] rounded-[6px] flex items-center justify-center">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 font-black text-sm tracking-widest">
-                VO
+    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col h-screen sticky top-0 z-30 shrink-0 select-none">
+      {/* Brand Header with VOO Monogram */}
+      <div className="p-5 border-b border-slate-100 flex flex-col gap-1">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-600 via-indigo-600 to-indigo-700 p-0.5 flex items-center justify-center shadow-sm">
+            <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 to-indigo-700 font-black text-xs tracking-wider">
+                VOO
               </span>
             </div>
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-slate-100 tracking-tight text-base">VEGEN</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 tracking-wider">
+              <span className="font-extrabold text-slate-900 tracking-tight text-base">VEGEN</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200 tracking-wider">
                 OMNI ONE
               </span>
             </div>
-            <span className="text-[10px] text-slate-400 tracking-wider uppercase font-medium">
+            <span className="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">
               AI Digital Presence OS
             </span>
           </div>
@@ -101,7 +101,7 @@ export const Sidebar: React.FC = () => {
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
         {navGroups.map((group, groupIdx) => (
           <div key={groupIdx} className="space-y-1">
-            <h3 className="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
+            <h3 className="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
               {group.title}
             </h3>
             {group.items.map((item) => {
@@ -111,22 +111,22 @@ export const Sidebar: React.FC = () => {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all group ${
+                    `flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all group ${
                       isActive
-                        ? 'bg-gradient-to-r from-cyan-500/15 to-indigo-500/10 text-cyan-300 border border-cyan-500/30 shadow-md shadow-cyan-500/5'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-[#151F36]/60 border border-transparent'
+                        ? 'bg-cyan-50/80 text-cyan-800 border border-cyan-200/80 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-transparent'
                     }`
                   }
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className="w-4 h-4 transition-colors group-hover:text-cyan-400" />
+                    <Icon className="w-4 h-4 transition-colors group-hover:text-cyan-600" />
                     <span>{item.label}</span>
                   </div>
                   {item.isPhase1 && (
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-sm shadow-cyan-400" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse shadow-xs" />
                   )}
                   {item.badge && !item.isPhase1 && (
-                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/60">
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
                       {item.badge}
                     </span>
                   )}
@@ -138,18 +138,18 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Footer Profile */}
-      <div className="p-3.5 border-t border-[#1E2A45] bg-[#070A12]/80">
-        <div className="glass-card rounded-lg p-2.5 flex items-center justify-between border-slate-800">
+      <div className="p-3.5 border-t border-slate-200 bg-slate-50/50">
+        <div className="bg-white rounded-lg p-2.5 flex items-center justify-between border border-slate-200 shadow-2xs">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-xs text-white">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-600 flex items-center justify-center font-bold text-xs text-white shadow-xs">
               NH
             </div>
             <div className="flex flex-col">
-              <span className="text-xs font-bold text-slate-200">Nova Hábitat</span>
-              <span className="text-[10px] text-slate-400 truncate max-w-[110px]">Real Estate • Madrid</span>
+              <span className="text-xs font-bold text-slate-900">Nova Hábitat</span>
+              <span className="text-[10px] text-slate-500 truncate max-w-[110px]">Real Estate • Madrid</span>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-slate-500" />
+          <ChevronRight className="w-4 h-4 text-slate-400" />
         </div>
       </div>
     </aside>
