@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { UXDepthProvider } from './context/UXDepthContext';
 import { AppLayout } from './components/layout/AppLayout';
 import { CommandCenterScreen } from './screens/CommandCenterScreen';
 import { PresenceMapScreen } from './screens/PresenceMapScreen';
@@ -47,89 +48,91 @@ export const App: React.FC = () => {
   };
 
   return (
-    <BrowserRouter>
-      <AppLayout pendingActionsCount={pendingActionsCount} overallScore={overallScore}>
-        <Routes>
-          {/* Default redirect to Command Center */}
-          <Route path="/" element={<Navigate to="/command-center" replace />} />
+    <UXDepthProvider>
+      <BrowserRouter>
+        <AppLayout pendingActionsCount={pendingActionsCount} overallScore={overallScore}>
+          <Routes>
+            {/* Default redirect to Command Center */}
+            <Route path="/" element={<Navigate to="/command-center" replace />} />
 
-          {/* Phase 1 Main Screen */}
-          <Route
-            path="/command-center"
-            element={
-              <CommandCenterScreen
-                onScoreUpdate={(score) => setOverallScore(score)}
-                onPendingCountUpdate={() => {}}
-              />
-            }
-          />
+            {/* Phase 1 Main Screen */}
+            <Route
+              path="/command-center"
+              element={
+                <CommandCenterScreen
+                  onScoreUpdate={(score) => setOverallScore(score)}
+                  onPendingCountUpdate={() => {}}
+                />
+              }
+            />
 
-          {/* Phase 2 Main Screen */}
-          <Route
-            path="/presence-map"
-            element={
-              <PresenceMapScreen
-                onScoreUpdate={(score) => setOverallScore(score)}
-                onPendingCountUpdate={() => {}}
-              />
-            }
-          />
+            {/* Phase 2 Main Screen */}
+            <Route
+              path="/presence-map"
+              element={
+                <PresenceMapScreen
+                  onScoreUpdate={(score) => setOverallScore(score)}
+                  onPendingCountUpdate={() => {}}
+                />
+              }
+            />
 
-          {/* Phase 3 Main Screen */}
-          <Route
-            path="/ai-visibility"
-            element={
-              <AIVisibilityScreen
-                onScoreUpdate={(score) => setOverallScore(score)}
-                onPendingCountUpdate={() => {}}
-              />
-            }
-          />
+            {/* Phase 3 Main Screen */}
+            <Route
+              path="/ai-visibility"
+              element={
+                <AIVisibilityScreen
+                  onScoreUpdate={(score) => setOverallScore(score)}
+                  onPendingCountUpdate={() => {}}
+                />
+              }
+            />
 
-          {/* Phase 4 Main Screens */}
-          <Route
-            path="/vegen-agent"
-            element={
-              <VegenAgentScreen
-                actions={actionsList}
-                onApproveAction={handleApproveAction}
-                onDismissAction={handleDismissAction}
-              />
-            }
-          />
+            {/* Phase 4 Main Screens */}
+            <Route
+              path="/vegen-agent"
+              element={
+                <VegenAgentScreen
+                  actions={actionsList}
+                  onApproveAction={handleApproveAction}
+                  onDismissAction={handleDismissAction}
+                />
+              }
+            />
 
-          <Route
-            path="/action-center"
-            element={
-              <ActionCenterScreen
-                actions={actionsList}
-                onApproveAction={handleApproveAction}
-                onDismissAction={handleDismissAction}
-                onExecuteAction={handleExecuteAction}
-              />
-            }
-          />
+            <Route
+              path="/action-center"
+              element={
+                <ActionCenterScreen
+                  actions={actionsList}
+                  onApproveAction={handleApproveAction}
+                  onDismissAction={handleDismissAction}
+                  onExecuteAction={handleExecuteAction}
+                />
+              }
+            />
 
-          {/* Phase 5 Main Screens */}
-          <Route path="/social" element={<SocialCommandScreen />} />
-          <Route path="/content-studio" element={<ContentStudioScreen />} />
-          <Route path="/content-calendar" element={<ContentCalendarScreen />} />
+            {/* Phase 5 Main Screens */}
+            <Route path="/social" element={<SocialCommandScreen />} />
+            <Route path="/content-studio" element={<ContentStudioScreen />} />
+            <Route path="/content-calendar" element={<ContentCalendarScreen />} />
 
-          {/* Placeholders for Future Modules */}
-          <Route path="/search-intelligence" element={<GenericPlaceholderScreen />} />
-          <Route path="/local-presence" element={<GenericPlaceholderScreen />} />
-          <Route path="/reputation" element={<GenericPlaceholderScreen />} />
-          <Route path="/web-health" element={<GenericPlaceholderScreen />} />
-          <Route path="/competitors" element={<GenericPlaceholderScreen />} />
-          <Route path="/business-knowledge" element={<GenericPlaceholderScreen />} />
-          <Route path="/analytics" element={<GenericPlaceholderScreen />} />
-          <Route path="/integrations" element={<GenericPlaceholderScreen />} />
+            {/* Placeholders for Future Modules */}
+            <Route path="/search-intelligence" element={<GenericPlaceholderScreen />} />
+            <Route path="/local-presence" element={<GenericPlaceholderScreen />} />
+            <Route path="/reputation" element={<GenericPlaceholderScreen />} />
+            <Route path="/web-health" element={<GenericPlaceholderScreen />} />
+            <Route path="/competitors" element={<GenericPlaceholderScreen />} />
+            <Route path="/business-knowledge" element={<GenericPlaceholderScreen />} />
+            <Route path="/analytics" element={<GenericPlaceholderScreen />} />
+            <Route path="/integrations" element={<GenericPlaceholderScreen />} />
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/command-center" replace />} />
-        </Routes>
-      </AppLayout>
-    </BrowserRouter>
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/command-center" replace />} />
+          </Routes>
+        </AppLayout>
+      </BrowserRouter>
+    </UXDepthProvider>
   );
 };
 
