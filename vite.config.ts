@@ -10,9 +10,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  base: './', // Use relative paths so assets load cleanly from file:// in WebView or relative paths on Web
+  base: '/',
   build: {
-    outDir: 'app/src/main/assets/web',
+    outDir: 'dist',
     emptyOutDir: true,
   },
 });

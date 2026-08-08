@@ -2,11 +2,46 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
 import { CommandCenterScreen } from './screens/CommandCenterScreen';
+import { PresenceMapScreen } from './screens/PresenceMapScreen';
+import { AIVisibilityScreen } from './screens/AIVisibilityScreen';
+import { VegenAgentScreen } from './screens/VegenAgentScreen';
+import { ActionCenterScreen } from './screens/ActionCenterScreen';
 import { GenericPlaceholderScreen } from './screens/GenericPlaceholderScreen';
+import { initialUnifiedActions, ActionItem } from './mockData/unifiedActions';
 
 export const App: React.FC = () => {
   const [overallScore, setOverallScore] = useState(72);
-  const [pendingActionsCount, setPendingActionsCount] = useState(4);
+  const [actionsList, setActionsList] = useState<ActionItem[]>(initialUnifiedActions);
+
+  const pendingActionsCount = actionsList.filter((a) => a.status === 'Waiting Approval').length;
+
+  const handleApproveAction = (actionId: string) => {
+    setActionsList((prev) =>
+      prev.map((act) =>
+        act.id === actionId
+          ? {
+              ...act,
+              status: 'Completed',
+              executedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              observedOutcome: 'Executed & verified across active integration channel APIs.',
+            }
+          : act
+      )
+    );
+    setOverallScore((prev) => Math.min(100, prev + 1));
+  };
+
+  const handleDismissAction = (actionId: string) => {
+    setActionsList((prev) =>
+      prev.map((act) => (act.id === actionId ? { ...act, status: 'Dismissed' } : act))
+    );
+  };
+
+  const handleExecuteAction = (actionId: string) => {
+    setActionsList((prev) =>
+      prev.map((act) => (act.id === actionId ? { ...act, status: 'Executing' } : act))
+    );
+  };
 
   return (
     <BrowserRouter>
@@ -21,16 +56,58 @@ export const App: React.FC = () => {
             element={
               <CommandCenterScreen
                 onScoreUpdate={(score) => setOverallScore(score)}
-                onPendingCountUpdate={(count) => setPendingActionsCount(count)}
+                onPendingCountUpdate={() => {}}
               />
             }
           />
 
-          {/* Phase 2-7 Architectural Placeholder Screens */}
-          <Route path="/presence-map" element={<GenericPlaceholderScreen />} />
-          <Route path="/ai-visibility" element={<GenericPlaceholderScreen />} />
-          <Route path="/vegen-agent" element={<GenericPlaceholderScreen />} />
-          <Route path="/action-center" element={<GenericPlaceholderScreen />} />
+          {/* Phase 2 Main Screen */}
+          <Route
+            path="/presence-map"
+            element={
+              <PresenceMapScreen
+                onScoreUpdate={(score) => setOverallScore(score)}
+                onPendingCountUpdate={() => {}}
+              />
+            }
+          />
+
+          {/* Phase 3 Main Screen */}
+          <Route
+            path="/ai-visibility"
+            element={
+              <AIVisibilityScreen
+                onScoreUpdate={(score) => setOverallScore(score)}
+                onPendingCountUpdate={() => {}}
+              />
+            }
+          />
+
+          {/* Phase 4 Main Screens */}
+          <Route
+            path="/vegen-agent"
+            element={
+              <VegenAgentScreen
+                actions={actionsList}
+                onApproveAction={handleApproveAction}
+                onDismissAction={handleDismissAction}
+              />
+            }
+          />
+
+          <Route
+            path="/action-center"
+            element={
+              <ActionCenterScreen
+                actions={actionsList}
+                onApproveAction={handleApproveAction}
+                onDismissAction={handleDismissAction}
+                onExecuteAction={handleExecuteAction}
+              />
+            }
+          />
+
+          {/* Placeholders for Future Modules */}
           <Route path="/social" element={<GenericPlaceholderScreen />} />
           <Route path="/content-studio" element={<GenericPlaceholderScreen />} />
           <Route path="/content-calendar" element={<GenericPlaceholderScreen />} />
