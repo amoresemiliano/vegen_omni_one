@@ -13,6 +13,11 @@ import { ActionCenterScreen } from './screens/ActionCenterScreen';
 import { SocialCommandScreen } from './screens/SocialCommandScreen';
 import { ContentStudioScreen } from './screens/ContentStudioScreen';
 import { ContentCalendarScreen } from './screens/ContentCalendarScreen';
+import { SearchIntelligenceScreen } from './screens/SearchIntelligenceScreen';
+import { LocalPresenceScreen } from './screens/LocalPresenceScreen';
+import { ReputationScreen } from './screens/ReputationScreen';
+import { WebHealthScreen } from './screens/WebHealthScreen';
+import { CompetitorsScreen } from './screens/CompetitorsScreen';
 import { GenericPlaceholderScreen } from './screens/GenericPlaceholderScreen';
 import { initialUnifiedActions, ActionItem } from './mockData/unifiedActions';
 
@@ -125,12 +130,14 @@ export const App: React.FC = () => {
             <Route path="/content-studio" element={<ContentStudioScreen />} />
             <Route path="/content-calendar" element={<ContentCalendarScreen />} />
 
-            {/* Placeholders for Future Modules */}
-            <Route path="/search-intelligence" element={<GenericPlaceholderScreen />} />
-            <Route path="/local-presence" element={<GenericPlaceholderScreen />} />
-            <Route path="/reputation" element={<GenericPlaceholderScreen />} />
-            <Route path="/web-health" element={<GenericPlaceholderScreen />} />
-            <Route path="/competitors" element={<GenericPlaceholderScreen />} />
+            {/* Phase 6 Main Screens */}
+            <Route path="/search-intelligence" element={<SearchIntelligenceScreen />} />
+            <Route path="/local-presence" element={<LocalPresenceScreen />} />
+            <Route path="/reputation" element={<ReputationScreen />} />
+            <Route path="/web-health" element={<WebHealthScreen />} />
+            <Route path="/competitors" element={<CompetitorsScreen />} />
+
+            {/* Placeholders for Future Modules (Phase 7) */}
             <Route path="/business-knowledge" element={<GenericPlaceholderScreen />} />
             <Route path="/analytics" element={<GenericPlaceholderScreen />} />
             <Route path="/integrations" element={<GenericPlaceholderScreen />} />
