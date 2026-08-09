@@ -144,6 +144,17 @@ export const SimpleHomeScreen: React.FC = () => {
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Resumen de Inicio • Nova Hábitat
             </span>
+            <button
+              onClick={() => {
+                setShowWelcome(true);
+                setActionFeedback('Demo reiniciada con la configuración inicial de Nova Hábitat.');
+                setTimeout(() => setActionFeedback(null), 4000);
+              }}
+              className="ml-2 text-[10px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
+              title="Restablecer vista inicial de demo para presentaciones"
+            >
+              Reiniciar Demo
+            </button>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
             Buenos días.

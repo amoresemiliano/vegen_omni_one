@@ -139,23 +139,23 @@ export const VegenAgentScreen: React.FC<VegenAgentScreenProps> = ({
               STRATEGIC OPERATIONAL PRIORITIES
             </h2>
             <span className="text-xs text-slate-400 font-semibold">
-              Ranked by Estimated Impact & Urgency
+              Ordenadas por Impacto Estimado y Urgencia
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Priority 1: AI Visibility */}
             <PriorityCard
-              title="AI Visibility Gap"
-              badgeText="CRITICAL OPPORTUNITY"
+              title="Oportunidad de Visibilidad en IA"
+              badgeText="OPORTUNIDAD PRINCIPAL"
               badgeType="critical"
               impactLevel="HIGH"
-              description="Three direct competitors dominate 8 strategic AI recommendation prompts for Madrid eco-housing where Nova Hábitat is omitted."
-              observedGapText="Nova Hábitat 18% Share of Voice vs Market Leader 31%"
+              description="Tres competidores directos aparecen en búsquedas de vivienda ecológica en Madrid donde Nova Hábitat aún no figura."
+              observedGapText="Nova Hábitat aparece en el 18% de consultas frente al 31% del líder del mercado"
               recommendationItems={[
-                'Build Passivhaus Authority Hub',
-                'Strengthen third-party citation presence',
-                'Expand sustainable entity coverage',
+                'Crear Centro de Conocimiento Passivhaus',
+                'Reforzar presencia en medios y portales',
+                'Ampliar información de sostenibilidad de viviendas',
               ]}
               onViewAnalysis={() => navigate('/ai-visibility')}
               onReviewPlan={() => handleReviewPlanForAction('act_02')}

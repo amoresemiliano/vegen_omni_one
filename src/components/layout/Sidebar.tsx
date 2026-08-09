@@ -32,7 +32,6 @@ interface NavGroup {
     path: string;
     icon: React.ElementType;
     badge?: string;
-    isPhase1?: boolean;
   }[];
 }
 
@@ -41,8 +40,8 @@ export const Sidebar: React.FC = () => {
 
   const simpleNavItems = [
     { label: 'Inicio', path: '/home', icon: Home },
-    { label: 'Mis oportunidades', path: '/action-center', icon: Zap, badge: '3' },
-    { label: 'Contenido', path: '/content-studio', icon: PenTool },
+    { label: 'Oportunidades', path: '/action-center', icon: Zap, badge: '3' },
+    { label: 'Crear', path: '/content-studio', icon: PenTool },
     { label: 'Mensajes', path: '/social', icon: Share2, badge: '2' },
     { label: 'Vegen Agent', path: '/vegen-agent', icon: Bot },
     { label: 'Mi progreso', path: '/presence-map', icon: BarChart3 },
@@ -51,38 +50,38 @@ export const Sidebar: React.FC = () => {
 
   const advancedNavGroups: NavGroup[] = [
     {
-      title: 'COMMAND & CONTROL',
+      title: 'OVERVIEW',
       items: [
         { label: 'Command Center', path: '/command-center', icon: LayoutDashboard },
         { label: 'Presence Map', path: '/presence-map', icon: Network },
-        { label: 'AI Visibility', path: '/ai-visibility', icon: Sparkles },
         { label: 'Vegen Agent', path: '/vegen-agent', icon: Bot },
         { label: 'Action Center', path: '/action-center', icon: Zap, badge: '3' },
       ],
     },
     {
-      title: 'CONTENT & SOCIAL',
+      title: 'GROWTH',
       items: [
+        { label: 'AI Visibility', path: '/ai-visibility', icon: Sparkles },
+        { label: 'Search Intelligence', path: '/search-intelligence', icon: Search },
         { label: 'Social Command', path: '/social', icon: Share2, badge: '2' },
         { label: 'Content Studio', path: '/content-studio', icon: PenTool },
         { label: 'Content Calendar', path: '/content-calendar', icon: Calendar },
-      ],
-    },
-    {
-      title: 'PRESENCE INTELLIGENCE',
-      items: [
-        { label: 'Search Intelligence', path: '/search-intelligence', icon: Search },
-        { label: 'Local Presence', path: '/local-presence', icon: MapPin },
         { label: 'Reputation', path: '/reputation', icon: MessageSquare },
-        { label: 'Website Health', path: '/web-health', icon: Globe },
-        { label: 'Competitors', path: '/competitors', icon: Users },
+        { label: 'Local Presence', path: '/local-presence', icon: MapPin },
       ],
     },
     {
-      title: 'KNOWLEDGE & ANALYTICS',
+      title: 'INTELLIGENCE',
+      items: [
+        { label: 'Competitors', path: '/competitors', icon: Users },
+        { label: 'Website Health', path: '/web-health', icon: Globe },
+        { label: 'Analytics', path: '/analytics', icon: BarChart3 },
+      ],
+    },
+    {
+      title: 'BUSINESS',
       items: [
         { label: 'Business Knowledge', path: '/business-knowledge', icon: Database },
-        { label: 'Cross Analytics', path: '/analytics', icon: BarChart3 },
         { label: 'Integrations', path: '/integrations', icon: Plug },
       ],
     },
@@ -185,10 +184,7 @@ export const Sidebar: React.FC = () => {
                       <Icon className="w-4 h-4 transition-colors group-hover:text-cyan-600" />
                       <span>{item.label}</span>
                     </div>
-                    {item.isPhase1 && (
-                      <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse shadow-xs" />
-                    )}
-                    {item.badge && !item.isPhase1 && (
+                    {item.badge && (
                       <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
                         {item.badge}
                       </span>

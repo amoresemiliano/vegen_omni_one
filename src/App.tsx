@@ -21,7 +21,6 @@ import { CompetitorsScreen } from './screens/CompetitorsScreen';
 import { BusinessKnowledgeScreen } from './screens/BusinessKnowledgeScreen';
 import { CrossAnalyticsScreen } from './screens/CrossAnalyticsScreen';
 import { IntegrationsScreen } from './screens/IntegrationsScreen';
-import { GenericPlaceholderScreen } from './screens/GenericPlaceholderScreen';
 import { initialUnifiedActions, ActionItem } from './mockData/unifiedActions';
 
 export const App: React.FC = () => {
@@ -66,12 +65,12 @@ export const App: React.FC = () => {
             {/* Default redirect to Simple Home */}
             <Route path="/" element={<Navigate to="/home" replace />} />
 
-            {/* Phase 5.5 Onboarding & Simple Flow */}
+            {/* Onboarding & Simple Flow */}
             <Route path="/onboarding" element={<OnboardingScreen />} />
             <Route path="/discovering" element={<DiscoveringScreen />} />
             <Route path="/home" element={<SimpleHomeScreen />} />
 
-            {/* Phase 1 Main Screen */}
+            {/* Overview & Command Center */}
             <Route
               path="/command-center"
               element={
@@ -82,7 +81,7 @@ export const App: React.FC = () => {
               }
             />
 
-            {/* Phase 2 Main Screen */}
+            {/* Presence Map */}
             <Route
               path="/presence-map"
               element={
@@ -93,7 +92,7 @@ export const App: React.FC = () => {
               }
             />
 
-            {/* Phase 3 Main Screen */}
+            {/* AI Visibility */}
             <Route
               path="/ai-visibility"
               element={
@@ -104,7 +103,7 @@ export const App: React.FC = () => {
               }
             />
 
-            {/* Phase 4 Main Screens */}
+            {/* Agent & Operations */}
             <Route
               path="/vegen-agent"
               element={
@@ -128,19 +127,19 @@ export const App: React.FC = () => {
               }
             />
 
-            {/* Phase 5 Main Screens */}
+            {/* Content & Social */}
             <Route path="/social" element={<SocialCommandScreen />} />
             <Route path="/content-studio" element={<ContentStudioScreen />} />
             <Route path="/content-calendar" element={<ContentCalendarScreen />} />
 
-            {/* Phase 6 Main Screens */}
+            {/* Presence Intelligence */}
             <Route path="/search-intelligence" element={<SearchIntelligenceScreen />} />
             <Route path="/local-presence" element={<LocalPresenceScreen />} />
             <Route path="/reputation" element={<ReputationScreen />} />
             <Route path="/web-health" element={<WebHealthScreen />} />
             <Route path="/competitors" element={<CompetitorsScreen />} />
 
-            {/* Phase 7 Main Screens */}
+            {/* Knowledge & Analytics */}
             <Route path="/business-knowledge" element={<BusinessKnowledgeScreen />} />
             <Route path="/analytics" element={<CrossAnalyticsScreen />} />
             <Route path="/integrations" element={<IntegrationsScreen />} />
