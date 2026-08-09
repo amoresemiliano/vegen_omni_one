@@ -85,6 +85,9 @@ export const PresenceMapScreen: React.FC<PresenceMapScreenProps> = ({
   // Active action item for drawer
   const activeDrawerAction = actionsList.find((a) => a.id === activeActionId) || null;
 
+  // Mobile simple view state for full map expansion
+  const [showFullMapMobile, setShowFullMapMobile] = useState(false);
+
   // Handle action execution from drawer
   const handleExecuteAction = (actionId: string) => {
     // 1. Update action state
@@ -274,8 +277,65 @@ export const PresenceMapScreen: React.FC<PresenceMapScreenProps> = ({
         )}
       </div>
 
+      {/* Mobile Simple Presence Overview (Directive 11) */}
+      <div className="md:hidden space-y-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+            Resumen de Presencia Digital
+          </h3>
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
+            5 Áreas Clave
+          </span>
+        </div>
+
+        <div className="space-y-2 text-xs">
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span className="font-bold text-slate-800">Redes Sociales</span>
+            <span className="text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              Bien (92/100)
+            </span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span className="font-bold text-slate-800">Google y Búsquedas</span>
+            <span className="text-amber-800 font-extrabold bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">
+              Necesita atención
+            </span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span className="font-bold text-slate-800">Presencia Local (Mapas)</span>
+            <span className="text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              Bien (85/100)
+            </span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span className="font-bold text-slate-800">Inteligencia Artificial</span>
+            <span className="text-indigo-800 font-extrabold bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 text-[11px]">
+              Puede mejorar
+            </span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span className="font-bold text-slate-800">Reputación y Reseñas</span>
+            <span className="text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              Excelente (96/100)
+            </span>
+          </div>
+        </div>
+
+        <button
+          onClick={() => setShowFullMapMobile(!showFullMapMobile)}
+          className="w-full mt-2 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+        >
+          <Network className="w-4 h-4 text-cyan-400" />
+          <span>{showFullMapMobile ? 'OCULTAR MAPA RADIAL' : 'VER MAPA COMPLETO (42 NODOS)'}</span>
+        </button>
+      </div>
+
       {/* Main Area: Presence Network Map + Right Context Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start ${!showFullMapMobile ? 'hidden md:grid' : ''}`}>
         {/* Main Radial 2D SVG Map Visualizer (8 Cols or 12 Cols depending on selection) */}
         <div className={selectedChannel ? 'lg:col-span-8' : 'lg:col-span-12'}>
           <PresenceMapCanvas

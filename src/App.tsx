@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { UXDepthProvider } from './context/UXDepthContext';
 import { AppLayout } from './components/layout/AppLayout';
+import { OnboardingScreen } from './screens/OnboardingScreen';
+import { DiscoveringScreen } from './screens/DiscoveringScreen';
+import { SimpleHomeScreen } from './screens/SimpleHomeScreen';
 import { CommandCenterScreen } from './screens/CommandCenterScreen';
 import { PresenceMapScreen } from './screens/PresenceMapScreen';
 import { AIVisibilityScreen } from './screens/AIVisibilityScreen';
@@ -52,8 +55,13 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <AppLayout pendingActionsCount={pendingActionsCount} overallScore={overallScore}>
           <Routes>
-            {/* Default redirect to Command Center */}
-            <Route path="/" element={<Navigate to="/command-center" replace />} />
+            {/* Default redirect to Simple Home */}
+            <Route path="/" element={<Navigate to="/home" replace />} />
+
+            {/* Phase 5.5 Onboarding & Simple Flow */}
+            <Route path="/onboarding" element={<OnboardingScreen />} />
+            <Route path="/discovering" element={<DiscoveringScreen />} />
+            <Route path="/home" element={<SimpleHomeScreen />} />
 
             {/* Phase 1 Main Screen */}
             <Route
@@ -128,7 +136,7 @@ export const App: React.FC = () => {
             <Route path="/integrations" element={<GenericPlaceholderScreen />} />
 
             {/* Fallback */}
-            <Route path="*" element={<Navigate to="/command-center" replace />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
         </AppLayout>
       </BrowserRouter>
@@ -137,3 +145,4 @@ export const App: React.FC = () => {
 };
 
 export default App;
+

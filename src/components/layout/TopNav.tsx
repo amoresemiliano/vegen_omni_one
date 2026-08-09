@@ -12,17 +12,26 @@ export const TopNav: React.FC<TopNavProps> = ({ pendingActionsCount, overallScor
   const { uxDepth, setUxDepth, activeTier } = useUXDepth();
 
   return (
-    <header className="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
+    <header className="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-3 md:px-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
       {/* Left: Organization & Tagline Badge */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
-          <Building2 className="w-4 h-4 text-cyan-700" />
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-900">{mockBusinessProfile.name}</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-[11px] text-slate-600 font-medium">{mockBusinessProfile.industry}</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-[11px] text-slate-600 font-medium">{mockBusinessProfile.location}, {mockBusinessProfile.country}</span>
+      <div className="flex items-center gap-2 md:gap-4">
+        {/* Mobile VOO Monogram Logo */}
+        <div className="md:hidden flex items-center gap-1.5 shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-600 via-indigo-600 to-indigo-700 p-0.5 flex items-center justify-center shadow-xs">
+            <div className="w-full h-full bg-white rounded-[5px] flex items-center justify-center">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 to-indigo-700 font-black text-[10px] tracking-tight">
+                VOO
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg">
+          <Building2 className="w-3.5 h-3.5 text-cyan-700 shrink-0 hidden sm:block" />
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-bold text-slate-900 truncate max-w-[110px] sm:max-w-none">{mockBusinessProfile.name}</span>
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="hidden sm:inline text-[11px] text-slate-600 font-medium">{mockBusinessProfile.industry}</span>
           </div>
         </div>
 
@@ -39,12 +48,12 @@ export const TopNav: React.FC<TopNavProps> = ({ pendingActionsCount, overallScor
       </div>
 
       {/* Right: Controls & Score Indicator */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 md:gap-3">
         {/* UX Depth Mode Switcher (Simple View vs Advanced Insights) */}
-        <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs">
+        <div className="hidden sm:flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs">
           <button
             onClick={() => setUxDepth('simple')}
-            className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center gap-1 cursor-pointer ${
               uxDepth === 'simple'
                 ? 'bg-white text-cyan-900 shadow-2xs border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900'
@@ -52,11 +61,11 @@ export const TopNav: React.FC<TopNavProps> = ({ pendingActionsCount, overallScor
             title="Simple View: Business-focused, clear priorities for non-technical business owners"
           >
             <Eye className="w-3.5 h-3.5 text-cyan-700" />
-            <span>Simple View</span>
+            <span>Simple</span>
           </button>
           <button
             onClick={() => setUxDepth('advanced')}
-            className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center gap-1 cursor-pointer ${
               uxDepth === 'advanced'
                 ? 'bg-indigo-600 text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -64,7 +73,7 @@ export const TopNav: React.FC<TopNavProps> = ({ pendingActionsCount, overallScor
             title="Advanced Insights: In-depth technical matrices, citations & SERP evidence"
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Advanced Insights</span>
+            <span>Avanzado</span>
           </button>
         </div>
 

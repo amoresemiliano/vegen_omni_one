@@ -72,7 +72,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   };
 
   return (
-    <div className="space-y-8 max-w-[1600px] mx-auto pb-12">
+    <div className="space-y-6 sm:space-y-8 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
       {/* Success Notification Toast */}
       {showSuccessToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#0F1626] border border-emerald-500/50 text-emerald-300 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 animate-bounce">

@@ -44,7 +44,10 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   onSelectCampaign,
   campaigns,
 }) => {
-  const [viewMode, setViewMode] = useState<'MONTH' | 'LIST'>('MONTH');
+  // Default to LIST (Agenda/Stream) on mobile, MONTH on desktop
+  const [viewMode, setViewMode] = useState<'MONTH' | 'LIST'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'LIST' : 'MONTH'
+  );
 
   const filteredPosts = posts.filter(
     (p) => selectedCampaign === 'All' || p.campaignName === selectedCampaign
@@ -52,6 +55,13 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
 
   // Simple August 2026 calendar days setup (August 1st 2026 is Saturday, so 31 days)
   const daysInAugust = Array.from({ length: 31 }, (_, i) => i + 1);
+
+  // Group posts for Stream / Agenda View
+  const todayPosts = filteredPosts.filter((p) => p.scheduledDate === '2026-08-08');
+  const tomorrowPosts = filteredPosts.filter((p) => p.scheduledDate === '2026-08-09');
+  const upcomingPosts = filteredPosts.filter(
+    (p) => p.scheduledDate !== '2026-08-08' && p.scheduledDate !== '2026-08-09'
+  );
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden space-y-0">

@@ -82,7 +82,44 @@ export const AIVisibilityScreen: React.FC<AIVisibilityScreenProps> = ({
         onClearEngineFilter={() => setSelectedEngineFilter(null)}
       />
 
-      <div className="max-w-7xl mx-auto px-6 w-full space-y-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 w-full space-y-6 md:space-y-8">
+        {/* Mobile Simple AI Visibility Overview (Directive 10) */}
+        <div className="md:hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
+            <span>Tu competencia aparece más que tú en herramientas de IA.</span>
+          </div>
+
+          <div className="space-y-3 text-xs">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider block">
+                Principal Problema
+              </span>
+              <p className="font-bold text-slate-900">
+                Hábitat Prime (31% cuota) supera a Nova Hábitat (18%) en recomendaciones de ChatGPT y Perplexity para viviendas Passivhaus en Madrid.
+              </p>
+            </div>
+
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider block">
+                Principal Oportunidad
+              </span>
+              <p className="font-bold text-cyan-900">
+                Consolidar las 8 consultas clave de clientes con un Hub de Autoridad Passivhaus estructurado.
+              </p>
+            </div>
+
+            <div className="p-3 bg-cyan-50 rounded-xl border border-cyan-200 space-y-2">
+              <span className="text-[10px] font-extrabold uppercase text-cyan-900 tracking-wider block">
+                Acción Recomendada
+              </span>
+              <p className="font-extrabold text-slate-900">
+                Desplegar Hub de Conocimiento Sostenible Passivhaus en novahabitat.es
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* 2. HERO - EXECUTIVE AI VISIBILITY SCORE */}
         <AIVisibilityHero
           score={sessionData.overallScore}
