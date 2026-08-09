@@ -18,6 +18,9 @@ import { LocalPresenceScreen } from './screens/LocalPresenceScreen';
 import { ReputationScreen } from './screens/ReputationScreen';
 import { WebHealthScreen } from './screens/WebHealthScreen';
 import { CompetitorsScreen } from './screens/CompetitorsScreen';
+import { BusinessKnowledgeScreen } from './screens/BusinessKnowledgeScreen';
+import { CrossAnalyticsScreen } from './screens/CrossAnalyticsScreen';
+import { IntegrationsScreen } from './screens/IntegrationsScreen';
 import { GenericPlaceholderScreen } from './screens/GenericPlaceholderScreen';
 import { initialUnifiedActions, ActionItem } from './mockData/unifiedActions';
 
@@ -137,10 +140,10 @@ export const App: React.FC = () => {
             <Route path="/web-health" element={<WebHealthScreen />} />
             <Route path="/competitors" element={<CompetitorsScreen />} />
 
-            {/* Placeholders for Future Modules (Phase 7) */}
-            <Route path="/business-knowledge" element={<GenericPlaceholderScreen />} />
-            <Route path="/analytics" element={<GenericPlaceholderScreen />} />
-            <Route path="/integrations" element={<GenericPlaceholderScreen />} />
+            {/* Phase 7 Main Screens */}
+            <Route path="/business-knowledge" element={<BusinessKnowledgeScreen />} />
+            <Route path="/analytics" element={<CrossAnalyticsScreen />} />
+            <Route path="/integrations" element={<IntegrationsScreen />} />
 
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/home" replace />} />
